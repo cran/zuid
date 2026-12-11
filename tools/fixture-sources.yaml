@@ -1,0 +1,182 @@
+# Pinned upstream sources for zuid's generated tables and test fixtures.
+# design.md D8 and section 7. tools/gen-tables reads the `tables` entries,
+# downloads each file at its commit, checks the SHA-256 and writes
+# R/sysdata.rda and src/zuid_tables.{c,h}. A bump changes `commit`,
+# `retrieved` and `sha256` together, then reruns tools/gen-tables.
+
+tables:
+  sqids_blocklist:
+    repo: sqids/sqids-blocklist
+    commit: 084d15864ce0d102fd1aa0e752edb2d78e073e9f
+    path: output/blocklist.json
+    format: json
+    retrieved: 2026-10-24
+    sha256: 757018526eaa1af57b9ccc9439fe672345b3ae85cf8162b74af45c0d6f5a9b1a
+    entries: 560
+    licence: MIT
+    copyright: Copyright (c) 2023 Sqids
+  niceware_words:
+    repo: diracdeltas/niceware
+    tag: v4.0.0
+    commit: 0d48914236f1d026affc33efb6caa81cdf1bf715
+    path: lib/wordlist.js
+    format: js-array
+    retrieved: 2026-10-24
+    sha256: 8d874a859a6795f164eff11951724012cb9332965df3488a490126522c29da34
+    entries: 65536
+    licence: MIT
+    copyright: Copyright (c) 2016 yan
+    # The reference's own warning: the list is derived from a general English
+    # word list and has not been checked for offensive words. It is used
+    # unchanged so that encodings decode in every Niceware implementation.
+
+# Conformance fixtures under tests/testthat/fixtures/, added by the stages
+# that use them (design.md section 7).
+fixtures:
+  typeid_valid:
+    repo: jetify-com/typeid
+    commit: be8ff0daf5dc1f6d40c62a03cfc89945263a69af
+    path: spec/valid.yml
+    stored: tests/testthat/fixtures/typeid/valid.yml
+    retrieved: 2026-10-24
+    sha256: 2b712a1323875eceb00a4cfd574d865e95d6aa17070e40f5a7ec783aaa9fd4df
+    entries: 9
+    licence: Apache-2.0
+  typeid_invalid:
+    repo: jetify-com/typeid
+    commit: be8ff0daf5dc1f6d40c62a03cfc89945263a69af
+    path: spec/invalid.yml
+    stored: tests/testthat/fixtures/typeid/invalid.yml
+    retrieved: 2026-10-24
+    sha256: ab01bad4be62eda6783805cfcf9644acdfab02ce57a3b061d54653361dde0759
+    entries: 21
+    licence: Apache-2.0
+  ulid_spec:
+    repo: ulid/spec
+    commit: d0c7170df4517939e70129b4d6462cc162f2d5bf
+    path: README.md
+    retrieved: 2026-10-24
+    # Its vectors are written into tests/testthat/test-ulid.R: the maximum
+    # 7ZZZZZZZZZZZZZZZZZZZZZZZZZ, the overflow rejection and the monotonic
+    # sequences 01BX5ZZKBKACTAV9WEVGEMMVRY... and ...ZZZZZZZZZZZZZZX.
+  upid:
+    repo: carderne/upid
+    commit: d820a74227adb803d378d89da9eacba78c1a5e09
+    path: tests/testthat/fixtures/upid.csv
+    generator: tools/gen-fixtures
+    retrieved: 2026-10-24
+    sha256: 2e6ddb778d7890a87d843a2c1739668d5de453fc066f0baa616b4eb7baadf713
+    # The Python reference, upid 0.3.1, over random bytes; the README's
+    # user_2accvpp5guht4dts56je5a is checked in tests/testthat/test-upid.R.
+    python:
+      upid: 0.3.1
+  scru128:
+    path: tests/testthat/fixtures/scru128.csv
+    sha256: 09f0fce786cbc6d74d60b71f48927197cd92b08803be7261148fb490c99c89c2
+    generator: tools/gen-fixtures
+    retrieved: 2026-10-24
+    # The Python reference, scru128 3.0.4 (scru128/python), over the field
+    # boundaries of its own tests and random fields. The spec's
+    # base36_128.c vectors and rejections (scru128/spec at
+    # 6fce079f655a971f976b47d4aed8382da0c0d2d8) are written into
+    # tests/testthat/test-scru128.R.
+    python:
+      scru128: 3.0.4
+  scru64:
+    path: tests/testthat/fixtures/scru64.csv
+    sha256: a9bb3f2f89aba84d5c71cb516b7bd9b608c50176fe3ae80eb6d313ff42546b50
+    generator: tools/gen-fixtures
+    retrieved: 2026-10-24
+    # The Python reference, scru64 1.0.2 (scru64/python), over boundaries
+    # and random values; its parse rejections (tests/test_identifier.py at
+    # da711a3e6e43b6446ccd23dca8a65284cfd84eb4) are in test-scru64.R.
+    python:
+      scru64: 1.0.2
+  ksuid:
+    repo: segmentio/ksuid
+    commit: d33724947fcfba7949906c2b1821e96a1c8d06e7
+    paths: [README.md, ksuid_test.go]
+    retrieved: 2026-10-24
+    # The README's inspected KSUIDs, the minimum and maximum strings and
+    # the parse rejections, written into tests/testthat/test-ksuid.R.
+  xid:
+    repo: rs/xid
+    commit: 34d39051ca0d70f40a8cd8c5491ef835e624b71d
+    path: id_test.go
+    retrieved: 2026-10-24
+    # Its IDParts vectors, 9m4e2mr0ui3e8a215n4g and the rejected
+    # c6e52g2mrqcjl44hf179, written into tests/testthat/test-xid.R.
+  objectid:
+    repo: mongodb/specifications
+    commit: 49b3079c1ef74a3a685ed32c4ffd178b8ee83843
+    path: source/bson-corpus/tests/oid.json
+    retrieved: 2026-10-24
+    # Its three ObjectIds, written into tests/testthat/test-objectid.R.
+  snowflake:
+    # Discord's documented 175928847299117063 (2016-04-30T11:18:25.796Z,
+    # discord.com/developers/docs/reference#snowflakes) and Tweet
+    # 1050118621198921728 (2018-10-10T20:19:24Z, the Twitter API's example
+    # Tweet object), written into tests/testthat/test-snowflake.R.
+    retrieved: 2026-10-24
+  sqids_spec:
+    repo: sqids/sqids-spec
+    commit: 49b8ad8ea0725ee79c374ceb098cf100b52b0ec5
+    paths: [tests/encoding.test.ts, tests/minlength.test.ts,
+            tests/blocklist.test.ts, tests/alphabet.test.ts]
+    retrieved: 2026-10-24
+    # Written into tests/testthat/test-sqids.R. The spec's src/blocklist.json
+    # holds the same 560 words as the pinned sqids-blocklist table.
+  sqids:
+    path: tests/testthat/fixtures/sqids.csv
+    sha256: f27b04cf830630860006c50a191d4f40b49ed99c65c14a524510086bfa542d59
+    generator: tools/gen-js-fixtures.mjs
+    retrieved: 2026-10-24
+    javascript:
+      sqids: 0.3.0
+  cid:
+    path: tests/testthat/fixtures/cid.csv
+    sha256: 7f8eaa9082bf4fae54cc8e0934351ff1cb95831e2468c44a1bd890f321169509
+    generator: tools/gen-js-fixtures.mjs
+    retrieved: 2026-10-24
+    # js-multiformats over random digests in 17 multibases; go-cid's string
+    # vectors (ipfs/go-cid cid_test.go at
+    # 707ffd0177069183ed529f6799b3c2e1d67372c5) are in test-cid.R.
+    javascript:
+      multiformats: 13.3.1
+  nanoid:
+    repo: ai/nanoid
+    tag: 6.0.2
+    commit: 3167e108865702c0539d8e552365ed840ac9d8d9
+    path: test/index.test.js
+    retrieved: 2026-10-24
+    # The customRandom vectors, written into tests/testthat/test-nanoid.R.
+  encodings:
+    path: tests/testthat/fixtures/encodings.csv
+    sha256: 66cfba5e892e7fa6270cae25ee61ddb41e388b17620aff4a791ba1e648fd2e32
+    generator: tools/gen-fixtures
+    retrieved: 2026-10-24
+    # Output of the reference libraries, design.md D21. The Go libraries
+    # (oklog/ulid v2.1.2, go.jetify.com/typeid v1.3.0, btcutil/base58 v1.2.0,
+    # mr-tron/base58 v1.3.0, LiosK/go-uuid25 v0.1.2, segmentio/ksuid v1.0.4,
+    # lithammer/shortuuid v4.3.0) were checked to agree where both exist.
+    python:
+      base58: 2.1.1
+      pybase62: 1.0.0
+      python-ulid: 4.0.1
+      uuid25: 0.1.4
+      base32-crockford: 0.3.0
+      shortuuid: 1.0.13
+      proquint: 0.2.1
+    javascript:
+      niceware: 4.0.0
+    # Python's own base64 module gives base32rfc, base32hex and base64url;
+    # base64sort is base64url translated to the alphabet of
+    # draft-davis-uuidrev-alt-uuid-encoding-methods-00, whose vector for
+    # RFC 9562's example UUID tests/testthat/test-encode.R checks.
+  determinism:
+    path: tests/testthat/fixtures/determinism.txt
+    generator: tools/gen-determinism
+    sha256: 50f9c0a17b414282bfeb4e57463ae53c005bc2a8eb3e34c96b1fd6a5e66846f7
+    # zuid's own output for fixed time and random input, compared on every
+    # CI leg (design.md section 12). It guards byte identity across
+    # platforms, not correctness. Regenerate only for an intended change.

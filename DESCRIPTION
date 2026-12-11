@@ -1,0 +1,46 @@
+Package: zuid
+Title: Universally Unique Identifiers, Their Encodings and Their Kin
+Version: 0.1.0
+Authors@R: c(
+    person("Pedro", "Baltazar", , "pedrobtz@gmail.com",
+           role = c("aut", "cre", "cph")),
+    person("yan", role = "cph",
+           comment = "Author of the Niceware word list, compiled into src/zuid_tables.c"),
+    person("Sqids", role = "cph",
+           comment = "Authors of the Sqids blocklist, compiled into src/zuid_tables.c")
+  )
+Description: Parses, validates, inspects and generates universally unique
+    identifiers (UUIDs) of every version defined by RFC 9562
+    <doi:10.17487/RFC9562>, and re-encodes them in alternative text forms
+    such as Crockford base32, base36, base58, base62, base64url, Proquint
+    and Niceware words. The same functions read the fields and creation
+    time of related identifier formats: Universally Unique Lexicographically
+    Sortable Identifiers (ULID), TypeID, Universally Unique Prefixed
+    Lexicographically Sortable Identifiers (UPID), SCRU128 and SCRU64
+    (Sortable, Clock and Random number-based Unique identifiers),
+    K-Sortable Unique Identifiers (KSUID), Snowflake, XID, 'MongoDB'
+    ObjectId, NanoID, Cuid2, Sqids and content identifiers (CID).
+    Detection never assumes a format that the input does not prove.
+    Identifiers are generated from the operating system's entropy source,
+    never from R's random number generator. No other package is needed at
+    run time.
+License: MIT + file LICENSE
+Copyright: See inst/COPYRIGHTS.
+URL: https://github.com/pedrobtz/zuid, https://pedrobtz.github.io/zuid/
+BugReports: https://github.com/pedrobtz/zuid/issues
+Depends: R (>= 4.1)
+Suggests: testthat (>= 3.0.0), vctrs, withr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-GB
+Config/roxygen2/version: 8.1.0
+NeedsCompilation: yes
+Packaged: 2026-11-06 12:15:13 UTC; pbtz
+Author: Pedro Baltazar [aut, cre, cph],
+  yan [cph] (Author of the Niceware word list, compiled into
+    src/zuid_tables.c),
+  Sqids [cph] (Authors of the Sqids blocklist, compiled into
+    src/zuid_tables.c)
+Maintainer: Pedro Baltazar <pedrobtz@gmail.com>
+Repository: CRAN
+Date/Publication: 2026-12-11 10:10:02 UTC
